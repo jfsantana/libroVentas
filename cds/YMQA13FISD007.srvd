@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition: Libro de Ventas GT'
+define service YMQA13FISD007 {
+  expose YMQA13FICDSPV007        as TaxReportEnriched;
+  expose YMQAFICDS_TAX_PARAMS_PV as TablaParametros;
+}
