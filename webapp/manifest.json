@@ -101,7 +101,20 @@
       }
     },
     "resources": {
-      "css": []
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ListReport.ListReportController": {
+            "controllerName": "ymqa13fi.libroventas.ext.controller.ListReportExt"
+          }
+        }
+      }
     },
     "routing": {
       "config": {},

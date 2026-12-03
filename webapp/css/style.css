@@ -1,0 +1,73 @@
+/* Libro de Ventas: mismos estilos del Libro de Compras.
+   La clase taxReportTable la agrega el controller al contenedor del reporte
+   (tabla de detalle, tabla de totales y paginador). */
+
+/* Scroll horizontal: si la suma de los anchos de columna supera el ancho
+   disponible, aparece la barra de desplazamiento inferior. */
+.taxReportTable .sapMListTblCnt {
+    overflow-x: auto;
+}
+
+/* El scroll horizontal NO mueve el titulo ni los botones de la toolbar */
+.taxReportTable .sapMListTblCnt > .sapMListHdr,
+.taxReportTable .sapMListTblCnt > .sapMListInfoTBarContainer {
+    position: sticky;
+    left: 0;
+    box-sizing: border-box;
+    width: 100%;
+    z-index: 3;
+}
+
+/* Encabezados de columna en varias lineas (sin "...") */
+.taxReportTable .sapMListTblHeader .sapMLabel,
+.taxReportTable .sapMListTblHeader .sapMLabelNoWrap {
+    white-space: normal !important;
+    text-overflow: clip !important;
+    overflow: visible !important;
+    line-height: 1.2;
+}
+
+/* Vistas de totales: se ocultan las filas del detalle (la toolbar queda) */
+.taxReportHideRows table.sapMListTbl,
+.taxReportHideRows .sapMListNoData {
+    display: none !important;
+}
+
+/* Fila de TOTAL GENERAL del resumen */
+.taxReportSummaryTotal > td {
+    background-color: #eaf1fb !important;
+    border-top: 2px solid #0a6ed1;
+}
+
+.taxReportSummaryTotal .sapMText {
+    font-weight: bold;
+    color: #0854a0;
+}
+
+/* Encabezados de la tabla en azul (mismo azul que el PDF: #0A6ED1) */
+.taxReportTable .sapMListTblHeader > th,
+.taxReportTable .sapMListTblHeader > .sapMListTblCell {
+    background-color: #0a6ed1 !important;
+    border-bottom-color: #0854a0 !important;
+}
+
+.taxReportTable .sapMListTblHeader .sapMLabel,
+.taxReportTable .sapMListTblHeader .sapMText,
+.taxReportTable .sapMListTblHeader .sapMColumnHeader,
+.taxReportTable .sapMListTblHeader .sapMColumnHeader .sapUiIcon,
+.taxReportTable .sapMListTblHeader .sapMListTblCell .sapUiIcon {
+    color: #ffffff !important;
+    font-weight: bold;
+}
+
+/* Fila de totales de la pagina (pie de la tabla de detalle) */
+.taxReportTable .sapMListTblFooter > td,
+.taxReportTable .sapMListTblFooter > .sapMListTblCell {
+    background-color: #eaf1fb;
+    border-top: 2px solid #0a6ed1;
+}
+
+.taxReportPageTotal {
+    font-weight: bold;
+    color: #0854a0;
+}

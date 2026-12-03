@@ -43,6 +43,9 @@
                                     <PropertyValue Property="DeleteRestrictions">
                                         <Record><PropertyValue Property="Deletable" Bool="false"/></Record>
                                     </PropertyValue>
+                                    <PropertyValue Property="SearchRestrictions">
+                                        <Record><PropertyValue Property="Searchable" Bool="false"/></Record>
+                                    </PropertyValue>
                                     <PropertyValue Property="FilterRestrictions">
                                         <Record Type="Capabilities.FilterRestrictionsType">
                                             <PropertyValue Property="RequiredProperties">

@@ -1,0 +1,38 @@
+[
+ {
+  "Sociedad": "11GT",
+  "Taxc": "A1",
+  "Grup": "1",
+  "DescripcionGrup": "VENTA DE BIENES LOCALES",
+  "FieldName": "C11",
+  "TaxType": "A",
+  "TaxCodeName": ""
+ },
+ {
+  "Sociedad": "11GT",
+  "Taxc": "A2",
+  "Grup": "2",
+  "DescripcionGrup": "VENTA DE SERVICIOS LOCALES",
+  "FieldName": "C12",
+  "TaxType": "A",
+  "TaxCodeName": ""
+ },
+ {
+  "Sociedad": "11GT",
+  "Taxc": "A0",
+  "Grup": "4",
+  "DescripcionGrup": "VENTAS EXENTAS / NO SUJETAS",
+  "FieldName": "C14",
+  "TaxType": "A",
+  "TaxCodeName": ""
+ },
+ {
+  "Sociedad": "11GT",
+  "Taxc": "V1",
+  "Grup": "1",
+  "DescripcionGrup": "COMPRAS DE BIENES LOCALES",
+  "FieldName": "C01",
+  "TaxType": "V",
+  "TaxCodeName": ""
+ }
+]

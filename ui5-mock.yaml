@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+# Prueba local con datos simulados (sin SAP): npm run start-mock
+
+specVersion: "4.0"
+metadata:
+  name: ymqa13fi.libroventas
+type: application
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertErrors: true
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+          version: "1.120.52"
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35731
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        flp:
+          theme: sap_fiori_3
+    - name: sap-fe-mockserver
+      beforeMiddleware: csp
+      configuration:
+        mountPath: /
+        services:
+          - urlPath: /sap/opu/odata4/sap/ymqa13fisb007/srvd/sap/ymqa13fisd007/0001
+            metadataPath: ./webapp/localService/mainService/metadata.xml
+            mockdataPath: ./webapp/localService/mainService/data
+            generateMockData: false
+        annotations: []
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
