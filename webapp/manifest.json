@@ -133,7 +133,7 @@
           "options": {
             "settings": {
               "contextPath": "/TaxReportEnriched/Set",
-              "variantManagement": "Page",
+              "variantManagement": "Control",
               "initialLoad": "Disabled",
               "controlConfiguration": {
                 "@com.sap.vocabularies.UI.v1.LineItem": {

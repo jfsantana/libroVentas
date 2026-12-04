@@ -1,0 +1,1000 @@
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" xmlns="http://docs.oasis-open.org/odata/ns/edm" Version="4.0">
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="SAP__common"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="Org.OData.Measures.V1" Alias="SAP__measures"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="Org.OData.Core.V1" Alias="SAP__core"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="SAP__capabilities"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="SAP__aggregation"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="Org.OData.Validation.V1" Alias="SAP__validation"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="SAP__UI"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HTML5',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.HTML5.v1" Alias="SAP__HTML5"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PDF',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.PDF.v1" Alias="SAP__PDF"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_SESSION',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.Session.v1" Alias="SAP__session"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HIERARCHY',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.Hierarchy.v1" Alias="SAP__hierarchy"/>
+</edmx:Reference>
+<edmx:DataServices>
+<Schema Namespace="com.sap.gateway.srvd.ymqa13fisd006.v0001" Alias="SAP__self">
+<Annotation Term="SAP__core.SchemaVersion" String="1.0.0"/>
+<EntityType Name="LibroVentasParameters">
+<Key>
+<PropertyRef Name="P_CompanyCode"/>
+<PropertyRef Name="P_FiscalYear"/>
+</Key>
+<Property Name="P_CompanyCode" Type="Edm.String" Nullable="false" MaxLength="4"/>
+<Property Name="P_FiscalYear" Type="Edm.String" Nullable="false" MaxLength="4"/>
+<NavigationProperty Name="Set" Type="Collection(com.sap.gateway.srvd.ymqa13fisd006.v0001.LibroVentasType)" Partner="Parameters" ContainsTarget="true"/>
+</EntityType>
+<EntityType Name="PdfStreamType">
+<Key>
+<PropertyRef Name="Guid"/>
+</Key>
+<Property Name="Guid" Type="Edm.Guid" Nullable="false"/>
+<Property Name="MimeType" Type="Edm.String" Nullable="false" MaxLength="50"/>
+<Property Name="FileName" Type="Edm.String" Nullable="false" MaxLength="100"/>
+<Property Name="CreatedOnDate" Type="Edm.Date"/>
+<Property Name="CreatedOnTime" Type="Edm.TimeOfDay" Nullable="false"/>
+<Property Name="CreatedBy" Type="Edm.String" Nullable="false" MaxLength="12"/>
+<Property Name="PdfData" Type="Edm.Stream"/>
+<Property Name="__EntityControl" Type="com.sap.gateway.srvd.ymqa13fisd006.v0001.EntityControl"/>
+<Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd.ymqa13fisd006.v0001.SAP__Message)" Nullable="false"/>
+</EntityType>
+<EntityType Name="I_CompanyCodeType">
+<Key>
+<PropertyRef Name="CompanyCode"/>
+</Key>
+<Property Name="CompanyCode" Type="Edm.String" Nullable="false" MaxLength="4"/>
+<Property Name="CompanyCodeName" Type="Edm.String" Nullable="false" MaxLength="25"/>
+<Property Name="CityName" Type="Edm.String" Nullable="false" MaxLength="25"/>
+<Property Name="Country" Type="Edm.String" Nullable="false" MaxLength="3"/>
+<Property Name="Currency" Type="Edm.String" Nullable="false" MaxLength="5"/>
+<Property Name="Language" Type="Edm.String" Nullable="false" MaxLength="2"/>
+<Property Name="ChartOfAccounts" Type="Edm.String" Nullable="false" MaxLength="4"/>
+<Property Name="FiscalYearVariant" Type="Edm.String" Nullable="false" MaxLength="2"/>
+<Property Name="Company" Type="Edm.String" Nullable="false" MaxLength="6"/>
+<Property Name="CreditControlArea" Type="Edm.String" Nullable="false" MaxLength="4"/>
+<Property Name="CreditControlArea_Text" Type="Edm.String" Nullable="false" MaxLength="35"/>
+<Property Name="CountryChartOfAccounts" Type="Edm.String" Nullable="false" MaxLength="4"/>
+<Property Name="FinancialManagementArea" Type="Edm.String" Nullable="false" MaxLength="4"/>
+<Property Name="AddressID" Type="Edm.String" Nullable="false" MaxLength="10"/>
+<Property Name="TaxableEntity" Type="Edm.String" Nullable="false" MaxLength="4"/>
+<Property Name="VATRegistration" Type="Edm.String" Nullable="false" MaxLength="20"/>
+<Property Name="ExtendedWhldgTaxIsActive" Type="Edm.Boolean" Nullable="false"/>
+<Property Name="ControllingArea" Type="Edm.String" Nullable="false" MaxLength="4"/>
+<Property Name="ControllingArea_Text" Type="Edm.String" Nullable="false" MaxLength="25"/>
+<Property Name="FieldStatusVariant" Type="Edm.String" Nullable="false" MaxLength="4"/>
+<Property Name="NonTaxableTransactionTaxCode" Type="Edm.String" Nullable="false" MaxLength="2"/>
+<Property Name="DocDateIsUsedForTaxDetn" Type="Edm.Boolean" Nullable="false"/>
+<Property Name="TaxRptgDateIsActive" Type="Edm.Boolean" Nullable="false"/>
+<Property Name="CashDiscountBaseAmtIsNetAmt" Type="Edm.Boolean" Nullable="false"/>
+</EntityType>
+<EntityType Name="LibroVentasType">
+<Key>
+<PropertyRef Name="CompanyCode"/>
+<PropertyRef Name="AccountingDocument"/>
+<PropertyRef Name="FiscalYear"/>
+<PropertyRef Name="TaxItem"/>
+</Key>
+<Property Name="CompanyCode" Type="Edm.String" Nullable="false" MaxLength="4"/>
+<Property Name="AccountingDocument" Type="Edm.String" Nullable="false" MaxLength="10"/>
+<Property Name="FiscalYear" Type="Edm.String" Nullable="false" MaxLength="4"/>
+<Property Name="TaxItem" Type="Edm.String" Nullable="false" MaxLength="3"/>
+<Property Name="TaxCode" Type="Edm.String" Nullable="false" MaxLength="2"/>
+<Property Name="TaxCodeName" Type="Edm.String" Nullable="false" MaxLength="50"/>
+<Property Name="IdClaseImp" Type="Edm.String" Nullable="false" MaxLength="5"/>
+<Property Name="ClaseImpuesto" Type="Edm.String" Nullable="false" MaxLength="30"/>
+<Property Name="PostingDate" Type="Edm.Date"/>
+<Property Name="DocumentDate" Type="Edm.Date"/>
+<Property Name="Fecha" Type="Edm.String" Nullable="false" MaxLength="10"/>
+<Property Name="FiscalPeriod" Type="Edm.String" Nullable="false" MaxLength="3"/>
+<Property Name="AccountingDocumentType" Type="Edm.String" Nullable="false" MaxLength="2"/>
+<Property Name="TipDocSat" Type="Edm.String" Nullable="false" MaxLength="4"/>
+<Property Name="DescTipoDocumento" Type="Edm.String" Nullable="false" MaxLength="40"/>
+<Property Name="Serie" Type="Edm.String" Nullable="false" MaxLength="16"/>
+<Property Name="NoDocumento" Type="Edm.String" Nullable="false" MaxLength="25"/>
+<Property Name="Customer" Type="Edm.String" Nullable="false" MaxLength="10"/>
+<Property Name="Nit" Type="Edm.String" Nullable="false" MaxLength="60"/>
+<Property Name="NombreCliente" Type="Edm.String" Nullable="false" MaxLength="163"/>
+<Property Name="CompanyCodeCurrency" Type="Edm.String" Nullable="false" MaxLength="5"/>
+<Property Name="VentaBienesLocales" Type="Edm.Decimal" Nullable="false" Precision="24" Scale="variable"/>
+<Property Name="VentaServiciosLocales" Type="Edm.Decimal" Nullable="false" Precision="24" Scale="variable"/>
+<Property Name="Exportaciones" Type="Edm.Decimal" Nullable="false" Precision="24" Scale="variable"/>
+<Property Name="VentasExentasNoSujetas" Type="Edm.Decimal" Nullable="false" Precision="24" Scale="variable"/>
+<Property Name="ImporteIVA" Type="Edm.Decimal" Nullable="false" Precision="24" Scale="variable"/>
+<Property Name="Total" Type="Edm.Decimal" Nullable="false" Precision="25" Scale="variable"/>
+<NavigationProperty Name="Parameters" Type="com.sap.gateway.srvd.ymqa13fisd006.v0001.LibroVentasParameters" Nullable="false"/>
+</EntityType>
+<ComplexType Name="EntityControl">
+<Property Name="Deletable" Type="Edm.Boolean" Nullable="false"/>
+</ComplexType>
+<ComplexType Name="SAP__Message">
+<Property Name="code" Type="Edm.String" Nullable="false"/>
+<Property Name="message" Type="Edm.String" Nullable="false"/>
+<Property Name="target" Type="Edm.String"/>
+<Property Name="additionalTargets" Type="Collection(Edm.String)" Nullable="false"/>
+<Property Name="transition" Type="Edm.Boolean" Nullable="false"/>
+<Property Name="numericSeverity" Type="Edm.Byte" Nullable="false"/>
+<Property Name="longtextUrl" Type="Edm.String"/>
+</ComplexType>
+<Action Name="generarPdf" EntitySetPath="_it" IsBound="true">
+<Parameter Name="_it" Type="Collection(com.sap.gateway.srvd.ymqa13fisd006.v0001.PdfStreamType)" Nullable="false"/>
+<Parameter Name="CompanyCode" Type="Edm.String" Nullable="false" MaxLength="4"/>
+<Parameter Name="FiscalYear" Type="Edm.String" Nullable="false" MaxLength="4"/>
+<Parameter Name="FiscalPeriod" Type="Edm.String" Nullable="false" MaxLength="3"/>
+<ReturnType Type="com.sap.gateway.srvd.ymqa13fisd006.v0001.PdfStreamType" Nullable="false"/>
+</Action>
+<EntityContainer Name="Container">
+<EntitySet Name="I_CompanyCode" EntityType="com.sap.gateway.srvd.ymqa13fisd006.v0001.I_CompanyCodeType"/>
+<EntitySet Name="LibroVentas" EntityType="com.sap.gateway.srvd.ymqa13fisd006.v0001.LibroVentasParameters">
+<NavigationPropertyBinding Path="Set/Parameters" Target="LibroVentas"/>
+</EntitySet>
+<EntitySet Name="PdfStream" EntityType="com.sap.gateway.srvd.ymqa13fisd006.v0001.PdfStreamType"/>
+</EntityContainer>
+<Annotations Target="SAP__self.LibroVentasParameters/P_CompanyCode">
+<Annotation Term="SAP__common.Label" String="Company Code"/>
+<Annotation Term="SAP__common.QuickInfo" String="Company Code"/>
+<Annotation Term="SAP__core.Computed"/>
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.ValueListReferences">
+<Collection>
+<String>../../../../srvd_f4/sap/i_companycode/0001;ps='srvd-ymqa13fisd006-0001';va='com.sap.gateway.srvd.ymqa13fisd006.v0001.et-$parameter$ymqa13ficdspv006.p_companycode'/$metadata</String>
+</Collection>
+</Annotation>
+<Annotation Term="SAP__common.Heading" String="CoCd"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasParameters/P_FiscalYear">
+<Annotation Term="SAP__common.Label" String="Fiscal Year"/>
+<Annotation Term="SAP__common.QuickInfo" String="Fiscal Year"/>
+<Annotation Term="SAP__core.Computed"/>
+<Annotation Term="SAP__common.IsDigitSequence"/>
+<Annotation Term="SAP__common.Heading" String="Year"/>
+</Annotations>
+<Annotations Target="SAP__self.Container/LibroVentas">
+<Annotation Term="SAP__capabilities.NavigationRestrictions">
+<Record>
+<PropertyValue Property="RestrictedProperties">
+<Collection>
+<Record>
+<PropertyValue Property="NavigationProperty" NavigationPropertyPath="Set"/>
+<PropertyValue Property="InsertRestrictions">
+<Record>
+<PropertyValue Property="Insertable" Bool="false"/>
+</Record>
+</PropertyValue>
+<PropertyValue Property="UpdateRestrictions">
+<Record>
+<PropertyValue Property="Updatable" Bool="false"/>
+</Record>
+</PropertyValue>
+<PropertyValue Property="DeleteRestrictions">
+<Record>
+<PropertyValue Property="Deletable" Bool="false"/>
+</Record>
+</PropertyValue>
+</Record>
+</Collection>
+</PropertyValue>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.SearchRestrictions">
+<Record>
+<PropertyValue Property="Searchable" Bool="false"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.FilterRestrictions">
+<Record>
+<PropertyValue Property="NonFilterableProperties">
+<Collection>
+<PropertyPath>P_CompanyCode</PropertyPath>
+<PropertyPath>P_FiscalYear</PropertyPath>
+</Collection>
+</PropertyValue>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.SortRestrictions">
+<Record>
+<PropertyValue Property="NonSortableProperties">
+<Collection>
+<PropertyPath>P_CompanyCode</PropertyPath>
+<PropertyPath>P_FiscalYear</PropertyPath>
+</Collection>
+</PropertyValue>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.ReadRestrictions">
+<Record>
+<PropertyValue Property="Readable" Bool="false"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.InsertRestrictions">
+<Record>
+<PropertyValue Property="Insertable" Bool="false"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.DeleteRestrictions">
+<Record>
+<PropertyValue Property="Deletable" Bool="false"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.UpdateRestrictions">
+<Record>
+<PropertyValue Property="Updatable" Bool="false"/>
+<PropertyValue Property="QueryOptions">
+<Record>
+<PropertyValue Property="SelectSupported" Bool="true"/>
+</Record>
+</PropertyValue>
+</Record>
+</Annotation>
+<Annotation Term="SAP__core.OptimisticConcurrency">
+<Collection/>
+</Annotation>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasParameters">
+<Annotation Term="SAP__common.ResultContext"/>
+</Annotations>
+<Annotations Target="SAP__self.PdfStreamType/Guid">
+<Annotation Term="SAP__core.Computed"/>
+<Annotation Term="SAP__common.Label" String="UUID"/>
+<Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
+</Annotations>
+<Annotations Target="SAP__self.PdfStreamType/MimeType">
+<Annotation Term="SAP__core.IsMediaType"/>
+</Annotations>
+<Annotations Target="SAP__self.PdfStreamType/CreatedOnDate">
+<Annotation Term="SAP__core.Computed"/>
+<Annotation Term="SAP__common.Label" String="Created On"/>
+<Annotation Term="SAP__common.QuickInfo" String="Record Creation Date"/>
+</Annotations>
+<Annotations Target="SAP__self.PdfStreamType/CreatedOnTime">
+<Annotation Term="SAP__core.Computed"/>
+<Annotation Term="SAP__common.Label" String="Time"/>
+<Annotation Term="SAP__common.QuickInfo" String="Entry time"/>
+</Annotations>
+<Annotations Target="SAP__self.PdfStreamType/CreatedBy">
+<Annotation Term="SAP__core.Computed"/>
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Label" String="Created By"/>
+<Annotation Term="SAP__common.QuickInfo" String="Name of Person Responsible for Creating the Object"/>
+</Annotations>
+<Annotations Target="SAP__self.PdfStreamType/PdfData">
+<Annotation Term="SAP__core.ContentDisposition">
+<Record>
+<PropertyValue Property="Filename" Path="FileName"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__core.MediaType" Path="MimeType"/>
+</Annotations>
+<Annotations Target="SAP__self.PdfStreamType/__EntityControl">
+<Annotation Term="SAP__core.Computed"/>
+<Annotation Term="SAP__UI.HiddenFilter"/>
+<Annotation Term="SAP__UI.Hidden"/>
+</Annotations>
+<Annotations Target="SAP__self.generarPdf(Collection(SAP__self.PdfStreamType))/CompanyCode">
+<Annotation Term="SAP__common.Label" String="Sociedad"/>
+<Annotation Term="SAP__common.Heading" String="CoCd"/>
+<Annotation Term="SAP__common.QuickInfo" String="Company Code"/>
+</Annotations>
+<Annotations Target="SAP__self.generarPdf(Collection(SAP__self.PdfStreamType))/FiscalYear">
+<Annotation Term="SAP__common.Label" String="Ejercicio"/>
+<Annotation Term="SAP__common.Heading" String="Year"/>
+<Annotation Term="SAP__common.QuickInfo" String="Fiscal Year"/>
+</Annotations>
+<Annotations Target="SAP__self.generarPdf(Collection(SAP__self.PdfStreamType))/FiscalPeriod">
+<Annotation Term="SAP__common.Label" String="Periodo"/>
+<Annotation Term="SAP__common.Heading" String="Fiscal Period"/>
+<Annotation Term="SAP__common.QuickInfo" String="Fiscal Period"/>
+</Annotations>
+<Annotations Target="SAP__self.PdfStreamType">
+<Annotation Term="SAP__common.Label" String="Libro Ventas GT - Stream descarga PDF"/>
+<Annotation Term="SAP__UI.LineItem">
+<Collection>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="Guid"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="MimeType"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="FileName"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="CreatedOnDate"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="CreatedOnTime"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="CreatedBy"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="PdfData"/>
+</Record>
+<Record Type="SAP__UI.DataFieldForAction">
+<PropertyValue Property="Label" String="Generar PDF"/>
+<PropertyValue Property="Action" String="com.sap.gateway.srvd.ymqa13fisd006.v0001.generarPdf(Collection(com.sap.gateway.srvd.ymqa13fisd006.v0001.PdfStreamType))"/>
+<PropertyValue Property="InvocationGrouping" EnumMember="SAP__UI.OperationGroupingType/Isolated"/>
+</Record>
+</Collection>
+</Annotation>
+<Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
+</Annotations>
+<Annotations Target="SAP__self.Container/PdfStream">
+<Annotation Term="SAP__capabilities.SearchRestrictions">
+<Record>
+<PropertyValue Property="Searchable" Bool="false"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.FilterRestrictions">
+<Record>
+<PropertyValue Property="NonFilterableProperties">
+<Collection>
+<PropertyPath>__EntityControl</PropertyPath>
+</Collection>
+</PropertyValue>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.SortRestrictions">
+<Record>
+<PropertyValue Property="NonSortableProperties">
+<Collection>
+<PropertyPath>__EntityControl</PropertyPath>
+</Collection>
+</PropertyValue>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.InsertRestrictions">
+<Record>
+<PropertyValue Property="Insertable" Bool="false"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.DeleteRestrictions">
+<Record>
+<PropertyValue Property="Deletable" Path="__EntityControl/Deletable"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.UpdateRestrictions">
+<Record>
+<PropertyValue Property="Updatable" Bool="false"/>
+<PropertyValue Property="QueryOptions">
+<Record>
+<PropertyValue Property="SelectSupported" Bool="true"/>
+</Record>
+</PropertyValue>
+</Record>
+</Annotation>
+<Annotation Term="SAP__core.OptimisticConcurrency">
+<Collection/>
+</Annotation>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/CompanyCode">
+<Annotation Term="SAP__common.Text" Path="CompanyCodeName"/>
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Label" String="Company Code"/>
+<Annotation Term="SAP__common.Heading" String="CoCd"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/Country">
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Label" String="Country/Region Key"/>
+<Annotation Term="SAP__common.Heading" String="C/R"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/Currency">
+<Annotation Term="SAP__common.IsCurrency"/>
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Label" String="Currency"/>
+<Annotation Term="SAP__common.Heading" String="Crcy"/>
+<Annotation Term="SAP__common.QuickInfo" String="Currency Key"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/ChartOfAccounts">
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Label" String="Chart of Accounts"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/FiscalYearVariant">
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Label" String="Fiscal Year Variant"/>
+<Annotation Term="SAP__common.Heading" String="FV"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/Company">
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Label" String="Company"/>
+<Annotation Term="SAP__common.Heading" String="Co."/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/CreditControlArea">
+<Annotation Term="SAP__common.Text" Path="CreditControlArea_Text"/>
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.ValueListReferences">
+<Collection>
+<String>../../../../srvd_f4/sap/i_creditcontrolareastdvh/0001;ps='srvd-ymqa13fisd006-0001';va='com.sap.gateway.srvd.ymqa13fisd006.v0001.et-i_companycode.creditcontrolarea'/$metadata</String>
+</Collection>
+</Annotation>
+<Annotation Term="SAP__common.Label" String="Credit Control Area"/>
+<Annotation Term="SAP__common.Heading" String="CCAr"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/CreditControlArea_Text">
+<Annotation Term="SAP__core.Computed"/>
+<Annotation Term="SAP__common.Label" String="Description"/>
+<Annotation Term="SAP__common.QuickInfo" String="Description of the credit control area"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/CountryChartOfAccounts">
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Label" String="Alternative COA"/>
+<Annotation Term="SAP__common.Heading" String="ChA2"/>
+<Annotation Term="SAP__common.QuickInfo" String="Alternative Chart of Accounts"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/FinancialManagementArea">
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Label" String="FM Area"/>
+<Annotation Term="SAP__common.Heading" String="FMA"/>
+<Annotation Term="SAP__common.QuickInfo" String="Financial Management Area"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/AddressID">
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Label" String="Address"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/TaxableEntity">
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Label" String="Taxes on Sls/Purc."/>
+<Annotation Term="SAP__common.Heading" String="Tx Grp"/>
+<Annotation Term="SAP__common.QuickInfo" String="Taxes on Sales/Purchases Group"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/VATRegistration">
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Label" String="VAT Registration No."/>
+<Annotation Term="SAP__common.QuickInfo" String="VAT Registration Number"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/ControllingArea">
+<Annotation Term="SAP__common.Text" Path="ControllingArea_Text"/>
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.ValueListReferences">
+<Collection>
+<String>../../../../srvd_f4/sap/i_controllingareastdvh/0001;ps='srvd-ymqa13fisd006-0001';va='com.sap.gateway.srvd.ymqa13fisd006.v0001.et-i_companycode.controllingarea'/$metadata</String>
+</Collection>
+</Annotation>
+<Annotation Term="SAP__common.Label" String="Controlling Area"/>
+<Annotation Term="SAP__common.Heading" String="COAr"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/ControllingArea_Text">
+<Annotation Term="SAP__core.Computed"/>
+<Annotation Term="SAP__common.Label" String="Controlling Area Name"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/FieldStatusVariant">
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Label" String="Field status variant"/>
+<Annotation Term="SAP__common.Heading" String="FStV"/>
+<Annotation Term="SAP__common.QuickInfo" String="Field Status Variant"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/NonTaxableTransactionTaxCode">
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Label" String="Output Tax Code"/>
+<Annotation Term="SAP__common.QuickInfo" String="Output Tax Code for Non-Taxable Transactions"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType">
+<Annotation Term="SAP__common.Label" String="Company Code"/>
+<Annotation Term="SAP__common.SAPObjectNodeType">
+<Record>
+<PropertyValue Property="Name" String="CompanyCode"/>
+</Record>
+</Annotation>
+</Annotations>
+<Annotations Target="SAP__self.Container/I_CompanyCode">
+<Annotation Term="SAP__capabilities.SearchRestrictions">
+<Record>
+<PropertyValue Property="Searchable" Bool="true"/>
+<PropertyValue Property="UnsupportedExpressions" EnumMember="SAP__capabilities.SearchExpressions/AND SAP__capabilities.SearchExpressions/OR SAP__capabilities.SearchExpressions/NOT SAP__capabilities.SearchExpressions/group SAP__capabilities.SearchExpressions/phrase"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.InsertRestrictions">
+<Record>
+<PropertyValue Property="Insertable" Bool="false"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.DeleteRestrictions">
+<Record>
+<PropertyValue Property="Deletable" Bool="false"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.UpdateRestrictions">
+<Record>
+<PropertyValue Property="Updatable" Bool="false"/>
+<PropertyValue Property="QueryOptions">
+<Record>
+<PropertyValue Property="SelectSupported" Bool="true"/>
+</Record>
+</PropertyValue>
+</Record>
+</Annotation>
+<Annotation Term="SAP__core.OptimisticConcurrency">
+<Collection/>
+</Annotation>
+</Annotations>
+<Annotations Target="SAP__self.Container">
+<Annotation Term="SAP__CodeList.CurrencyCodes">
+<Record>
+<PropertyValue Property="Url" String="../../../../default/iwbep/common/0001/$metadata"/>
+<PropertyValue Property="CollectionPath" String="Currencies"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__aggregation.ApplySupported">
+<Record>
+<PropertyValue Property="Transformations">
+<Collection>
+<String>aggregate</String>
+<String>groupby</String>
+<String>filter</String>
+</Collection>
+</PropertyValue>
+<PropertyValue Property="Rollup" EnumMember="SAP__aggregation.RollupType/None"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+<Annotation Term="SAP__capabilities.FilterFunctions">
+<Collection>
+<String>eq</String>
+<String>ne</String>
+<String>gt</String>
+<String>ge</String>
+<String>lt</String>
+<String>le</String>
+<String>and</String>
+<String>or</String>
+<String>contains</String>
+<String>startswith</String>
+<String>endswith</String>
+<String>any</String>
+<String>all</String>
+</Collection>
+</Annotation>
+<Annotation Term="SAP__capabilities.SupportedFormats">
+<Collection>
+<String>application/json</String>
+<String>application/pdf</String>
+</Collection>
+</Annotation>
+<Annotation Term="SAP__PDF.Features">
+<Record>
+<PropertyValue Property="DocumentDescriptionReference" String="../../../../default/iwbep/common/0001/$metadata"/>
+<PropertyValue Property="DocumentDescriptionCollection" String="MyDocumentDescriptions"/>
+<PropertyValue Property="ArchiveFormat" Bool="true"/>
+<PropertyValue Property="Border" Bool="true"/>
+<PropertyValue Property="CoverPage" Bool="true"/>
+<PropertyValue Property="FitToPage" Bool="true"/>
+<PropertyValue Property="FontName" Bool="true"/>
+<PropertyValue Property="FontSize" Bool="true"/>
+<PropertyValue Property="Margin" Bool="true"/>
+<PropertyValue Property="Padding" Bool="true"/>
+<PropertyValue Property="Signature" Bool="true"/>
+<PropertyValue Property="HeaderFooter" Bool="true"/>
+<PropertyValue Property="ResultSizeDefault" Int="20000"/>
+<PropertyValue Property="ResultSizeMaximum" Int="20000"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.KeyAsSegmentSupported"/>
+<Annotation Term="SAP__capabilities.AsynchronousRequestsSupported"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/CompanyCode">
+<Annotation Term="SAP__common.Label" String="Sociedad"/>
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Heading" String="CoCd"/>
+<Annotation Term="SAP__common.QuickInfo" String="Company Code"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/AccountingDocument">
+<Annotation Term="SAP__common.Label" String="No. Doc. SAP"/>
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Heading" String="DocumentNo"/>
+<Annotation Term="SAP__common.QuickInfo" String="Document Number of an Accounting Document"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/FiscalYear">
+<Annotation Term="SAP__common.Label" String="Ejercicio"/>
+<Annotation Term="SAP__common.IsDigitSequence"/>
+<Annotation Term="SAP__common.Heading" String="Year"/>
+<Annotation Term="SAP__common.QuickInfo" String="Fiscal Year"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/TaxItem">
+<Annotation Term="SAP__common.Label" String="PosImpt"/>
+<Annotation Term="SAP__common.IsDigitSequence"/>
+<Annotation Term="SAP__common.Heading" String="TxItm"/>
+<Annotation Term="SAP__common.QuickInfo" String="Number of Tax Line Item"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/TaxCode">
+<Annotation Term="SAP__common.Label" String="Ind.impuestos"/>
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Heading" String="Tx"/>
+<Annotation Term="SAP__common.QuickInfo" String="Tax on sales/purchases code"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/TaxCodeName">
+<Annotation Term="SAP__common.Label" String="Nombre ind.impuestos"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/IdClaseImp">
+<Annotation Term="SAP__common.Label" String="ID columna"/>
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Heading" String="R2tab"/>
+<Annotation Term="SAP__common.QuickInfo" String="R/2 table"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/ClaseImpuesto">
+<Annotation Term="SAP__common.Label" String="Clase de impuesto"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/PostingDate">
+<Annotation Term="SAP__common.Label" String="Fe.contab"/>
+<Annotation Term="SAP__common.Heading" String="Posting Date"/>
+<Annotation Term="SAP__common.QuickInfo" String="Posting Date"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/DocumentDate">
+<Annotation Term="SAP__common.Label" String="Fecha documento"/>
+<Annotation Term="SAP__common.Heading" String="Journal Entry Date"/>
+<Annotation Term="SAP__common.QuickInfo" String="Journal Entry Date"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/Fecha">
+<Annotation Term="SAP__common.Label" String="Fecha"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/FiscalPeriod">
+<Annotation Term="SAP__common.Label" String="Per.contable"/>
+<Annotation Term="SAP__common.IsDigitSequence"/>
+<Annotation Term="SAP__common.Heading" String="Fiscal Period"/>
+<Annotation Term="SAP__common.QuickInfo" String="Fiscal Period"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/AccountingDocumentType">
+<Annotation Term="SAP__common.Label" String="Tp.asiento contable"/>
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Heading" String="Journal Entry Type"/>
+<Annotation Term="SAP__common.QuickInfo" String="Journal Entry Type"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/TipDocSat">
+<Annotation Term="SAP__common.Label" String="Tipo"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/DescTipoDocumento">
+<Annotation Term="SAP__common.Label" String="Descripción Tipo documento SAT"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/Serie">
+<Annotation Term="SAP__common.Label" String="Serie"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/NoDocumento">
+<Annotation Term="SAP__common.Label" String="N° Documento"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/Customer">
+<Annotation Term="SAP__common.Label" String="Cliente"/>
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Heading" String="Customer"/>
+<Annotation Term="SAP__common.QuickInfo" String="Customer Number"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/Nit">
+<Annotation Term="SAP__common.Label" String="NIT"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/NombreCliente">
+<Annotation Term="SAP__common.Label" String="Nombre Cliente"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/CompanyCodeCurrency">
+<Annotation Term="SAP__common.IsCurrency"/>
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Label" String="CompanyCode Currency"/>
+<Annotation Term="SAP__common.Heading" String="CCCrcy"/>
+<Annotation Term="SAP__common.QuickInfo" String="Company Code Currency"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/VentaBienesLocales">
+<Annotation Term="SAP__common.Label" String="Venta de Bienes Locales"/>
+<Annotation Term="SAP__measures.ISOCurrency" Path="CompanyCodeCurrency"/>
+<Annotation Term="SAP__aggregation.CustomAggregate" Qualifier="VentaBienesLocales" String="Edm.Decimal"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/VentaServiciosLocales">
+<Annotation Term="SAP__common.Label" String="Venta de Servicios Locales"/>
+<Annotation Term="SAP__measures.ISOCurrency" Path="CompanyCodeCurrency"/>
+<Annotation Term="SAP__aggregation.CustomAggregate" Qualifier="VentaServiciosLocales" String="Edm.Decimal"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/Exportaciones">
+<Annotation Term="SAP__common.Label" String="Exportaciones"/>
+<Annotation Term="SAP__measures.ISOCurrency" Path="CompanyCodeCurrency"/>
+<Annotation Term="SAP__aggregation.CustomAggregate" Qualifier="Exportaciones" String="Edm.Decimal"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/VentasExentasNoSujetas">
+<Annotation Term="SAP__common.Label" String="Ventas No Sujetas/Exentas"/>
+<Annotation Term="SAP__measures.ISOCurrency" Path="CompanyCodeCurrency"/>
+<Annotation Term="SAP__aggregation.CustomAggregate" Qualifier="VentasExentasNoSujetas" String="Edm.Decimal"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/ImporteIVA">
+<Annotation Term="SAP__common.Label" String="IVA"/>
+<Annotation Term="SAP__measures.ISOCurrency" Path="CompanyCodeCurrency"/>
+<Annotation Term="SAP__aggregation.CustomAggregate" Qualifier="ImporteIVA" String="Edm.Decimal"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType/Total">
+<Annotation Term="SAP__common.Label" String="Total"/>
+<Annotation Term="SAP__measures.ISOCurrency" Path="CompanyCodeCurrency"/>
+<Annotation Term="SAP__aggregation.CustomAggregate" Qualifier="Total" String="Edm.Decimal"/>
+</Annotations>
+<Annotations Target="SAP__self.LibroVentasType">
+<Annotation Term="SAP__common.Label" String="Projection View: Libro de Ventas GT"/>
+<Annotation Term="SAP__UI.Facets">
+<Collection>
+<Record Type="SAP__UI.ReferenceFacet">
+<PropertyValue Property="Label" String="Datos del documento"/>
+<PropertyValue Property="ID" String="Documento"/>
+<PropertyValue Property="Target" AnnotationPath="@SAP__UI.FieldGroup#Documento"/>
+</Record>
+<Record Type="SAP__UI.ReferenceFacet">
+<PropertyValue Property="Label" String="Importes"/>
+<PropertyValue Property="ID" String="Importes"/>
+<PropertyValue Property="Target" AnnotationPath="@SAP__UI.FieldGroup#Importes"/>
+</Record>
+<Record Type="SAP__UI.ReferenceFacet">
+<PropertyValue Property="Label" String="Datos adicionales"/>
+<PropertyValue Property="ID" String="Adicional"/>
+<PropertyValue Property="Target" AnnotationPath="@SAP__UI.FieldGroup#Adicional"/>
+</Record>
+</Collection>
+</Annotation>
+<Annotation Term="SAP__UI.FieldGroup" Qualifier="Adicional">
+<Record>
+<PropertyValue Property="Data">
+<Collection>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Sociedad"/>
+<PropertyValue Property="Value" Path="CompanyCode"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Ejercicio"/>
+<PropertyValue Property="Value" Path="FiscalYear"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Per.contable"/>
+<PropertyValue Property="Value" Path="FiscalPeriod"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Fe.contab"/>
+<PropertyValue Property="Value" Path="PostingDate"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Cliente"/>
+<PropertyValue Property="Value" Path="Customer"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Tp.asiento contable"/>
+<PropertyValue Property="Value" Path="AccountingDocumentType"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="PosImpt"/>
+<PropertyValue Property="Value" Path="TaxItem"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Ind.impuestos"/>
+<PropertyValue Property="Value" Path="TaxCode"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Nombre ind.impuestos"/>
+<PropertyValue Property="Value" Path="TaxCodeName"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Descripción Tipo documento SAT"/>
+<PropertyValue Property="Value" Path="DescTipoDocumento"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Clase de impuesto"/>
+<PropertyValue Property="Value" Path="ClaseImpuesto"/>
+</Record>
+</Collection>
+</PropertyValue>
+</Record>
+</Annotation>
+<Annotation Term="SAP__UI.FieldGroup" Qualifier="Documento">
+<Record>
+<PropertyValue Property="Data">
+<Collection>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Fecha"/>
+<PropertyValue Property="Value" Path="Fecha"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Tipo"/>
+<PropertyValue Property="Value" Path="TipDocSat"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Serie"/>
+<PropertyValue Property="Value" Path="Serie"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="N° Documento"/>
+<PropertyValue Property="Value" Path="NoDocumento"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="NIT"/>
+<PropertyValue Property="Value" Path="Nit"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Nombre Cliente"/>
+<PropertyValue Property="Value" Path="NombreCliente"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="No. Doc. SAP"/>
+<PropertyValue Property="Value" Path="AccountingDocument"/>
+</Record>
+</Collection>
+</PropertyValue>
+</Record>
+</Annotation>
+<Annotation Term="SAP__UI.FieldGroup" Qualifier="Importes">
+<Record>
+<PropertyValue Property="Data">
+<Collection>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Venta de Bienes Locales"/>
+<PropertyValue Property="Value" Path="VentaBienesLocales"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Venta de Servicios Locales"/>
+<PropertyValue Property="Value" Path="VentaServiciosLocales"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Exportaciones"/>
+<PropertyValue Property="Value" Path="Exportaciones"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Ventas No Sujetas/Exentas"/>
+<PropertyValue Property="Value" Path="VentasExentasNoSujetas"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="IVA"/>
+<PropertyValue Property="Value" Path="ImporteIVA"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Total"/>
+<PropertyValue Property="Value" Path="Total"/>
+</Record>
+</Collection>
+</PropertyValue>
+</Record>
+</Annotation>
+<Annotation Term="SAP__UI.HeaderInfo">
+<Record>
+<PropertyValue Property="TypeName" String="Libro de Ventas"/>
+<PropertyValue Property="TypeNamePlural" String="Libro de Ventas y Servicios GT"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__UI.LineItem">
+<Collection>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Fecha"/>
+<PropertyValue Property="Value" Path="Fecha"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Tipo"/>
+<PropertyValue Property="Value" Path="TipDocSat"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Serie"/>
+<PropertyValue Property="Value" Path="Serie"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="N° Documento"/>
+<PropertyValue Property="Value" Path="NoDocumento"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="NIT"/>
+<PropertyValue Property="Value" Path="Nit"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Cliente"/>
+<PropertyValue Property="Value" Path="NombreCliente"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Venta de Bienes Locales"/>
+<PropertyValue Property="Value" Path="VentaBienesLocales"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Venta de Servicios Locales"/>
+<PropertyValue Property="Value" Path="VentaServiciosLocales"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Exportaciones"/>
+<PropertyValue Property="Value" Path="Exportaciones"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Ventas No Sujetas/Exentas"/>
+<PropertyValue Property="Value" Path="VentasExentasNoSujetas"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="IVA"/>
+<PropertyValue Property="Value" Path="ImporteIVA"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Total"/>
+<PropertyValue Property="Value" Path="Total"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="No. Doc. SAP"/>
+<PropertyValue Property="Value" Path="AccountingDocument"/>
+</Record>
+</Collection>
+</Annotation>
+<Annotation Term="SAP__UI.PresentationVariant">
+<Record>
+<PropertyValue Property="SortOrder">
+<Collection>
+<Record Type="SAP__common.SortOrderType">
+<PropertyValue Property="Property" PropertyPath="PostingDate"/>
+<PropertyValue Property="Descending" Bool="false"/>
+</Record>
+</Collection>
+</PropertyValue>
+</Record>
+</Annotation>
+<Annotation Term="SAP__UI.SelectionFields">
+<Collection>
+<PropertyPath>AccountingDocument</PropertyPath>
+<PropertyPath>FiscalPeriod</PropertyPath>
+<PropertyPath>PostingDate</PropertyPath>
+<PropertyPath>Customer</PropertyPath>
+<PropertyPath>AccountingDocumentType</PropertyPath>
+<PropertyPath>TaxCode</PropertyPath>
+</Collection>
+</Annotation>
+</Annotations>
+<Annotations Target="SAP__self.PdfStreamType/__EntityControl/Deletable">
+<Annotation Term="SAP__common.Label" String="Dyn. Method Control"/>
+<Annotation Term="SAP__common.Heading" String="Dynamic Method Control"/>
+<Annotation Term="SAP__common.QuickInfo" String="Dynamic Method Property"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/CompanyCodeName">
+<Annotation Term="SAP__common.Label" String="Company Name"/>
+<Annotation Term="SAP__common.QuickInfo" String="Name of Company Code or Company"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/CityName">
+<Annotation Term="SAP__common.Label" String="City"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/Language">
+<Annotation Term="SAP__common.Label" String="Language Key"/>
+<Annotation Term="SAP__common.Heading" String="Language"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/ExtendedWhldgTaxIsActive">
+<Annotation Term="SAP__common.Label" String="Extended WTax Active"/>
+<Annotation Term="SAP__common.QuickInfo" String="Indicator: Extended Withholding Tax Active"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/DocDateIsUsedForTaxDetn">
+<Annotation Term="SAP__common.Label" String="Tax Determ.with Doc.Date"/>
+<Annotation Term="SAP__common.Heading" String="D"/>
+<Annotation Term="SAP__common.QuickInfo" String="Indicator: Document Date As the Basis for Tax Determination"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/TaxRptgDateIsActive">
+<Annotation Term="SAP__common.Label" String="Tax Date"/>
+<Annotation Term="SAP__common.QuickInfo" String="Tax Reporting Date Active in Documents"/>
+</Annotations>
+<Annotations Target="SAP__self.I_CompanyCodeType/CashDiscountBaseAmtIsNetAmt">
+<Annotation Term="SAP__common.Label" String="Net Discount Base"/>
+<Annotation Term="SAP__common.Heading" String="DiN"/>
+<Annotation Term="SAP__common.QuickInfo" String="Indicator: Discount base amount is the net value"/>
+</Annotations>
+<Annotations Target="SAP__self.EntityControl/Deletable">
+<Annotation Term="SAP__common.Label" String="Dyn. Method Control"/>
+<Annotation Term="SAP__common.Heading" String="Dynamic Method Control"/>
+<Annotation Term="SAP__common.QuickInfo" String="Dynamic Method Property"/>
+</Annotations>
+</Schema>
+</edmx:DataServices>
+</edmx:Edmx>

@@ -13,17 +13,21 @@
     "@sap-ux/ui5-middleware-fe-mockserver": "^2.4.19",
     "@sap/ux-ui5-tooling": "1",
     "@ui5/cli": "^4.0.33",
-    "eslint": "^10"
+    "eslint": "^10",
+    "rimraf": "^5.0.5"
   },
   "scripts": {
     "start": "fiori run --open \"test/flp.html?sap-ui-language=es&sap-language=ES#app-preview\"",
     "start-noflp": "fiori run --open \"/index.html?sap-ui-xx-viewCache=false&sap-ui-language=es&sap-language=ES\"",
     "build": "ui5 build --config=ui5.yaml --clean-dest --dest dist",
     "lint": "eslint ./",
-    "deploy": "fiori deploy --config ui5-deploy.yaml",
+    "deploy": "npm run build && fiori deploy --config ui5-deploy.yaml",
     "deploy-config": "fiori add deploy-config",
-    "start-mock": "fiori run --config ./ui5-mock.yaml --open \"test/flp.html?sap-ui-language=es&sap-language=ES#app-preview\""
+    "start-mock": "fiori run --config ./ui5-mock.yaml --open \"test/flp.html?sap-ui-language=es&sap-language=ES#app-preview\"",
+    "undeploy": "npm run build && fiori undeploy --config ui5-deploy.yaml",
+    "deploy-test": "npm run build && fiori deploy --config ui5-deploy.yaml --testMode true"
   },
   "sapuxLayer": "CUSTOMER_BASE",
-  "sapux": true
+  "sapux": true,
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
 }

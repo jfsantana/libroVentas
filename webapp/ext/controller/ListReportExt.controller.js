@@ -1,11 +1,14 @@
 sap.ui.define([
     "sap/ui/core/mvc/ControllerExtension",
+    "sap/base/Log",
     "sap/ui/core/format/NumberFormat",
     "sap/ui/model/Filter",
     "sap/ui/model/FilterOperator",
     "sap/ui/model/Sorter",
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageToast",
+    "sap/m/MessageBox",
+    "sap/ui/core/BusyIndicator",
     "sap/ui/Device",
     "sap/m/OverflowToolbar",
     "sap/m/ToolbarSpacer",
@@ -23,8 +26,8 @@ sap.ui.define([
     "sap/m/VBox",
     "sap/ui/mdc/actiontoolbar/ActionToolbarAction",
     "ymqa13fi/libroventas/ext/util/RowGrouper"
-], function (ControllerExtension, NumberFormat, Filter, FilterOperator, Sorter, JSONModel, MessageToast,
-    Device, OverflowToolbar, ToolbarSpacer, Button, ToggleButton, Text, Select, StepInput, Item,
+], function (ControllerExtension, Log, NumberFormat, Filter, FilterOperator, Sorter, JSONModel, MessageToast,
+    MessageBox, BusyIndicator, Device, OverflowToolbar, ToolbarSpacer, Button, ToggleButton, Text, Select, StepInput, Item,
     Table, Column, ColumnListItem, Link, Popover, VBox, ActionToolbarAction, RowGrouper) {
     "use strict";
 
@@ -87,6 +90,8 @@ sap.ui.define([
 
     // Modelo JSON con las filas ya agrupadas que muestra la tabla
     var ROWS_MODEL = "lv";
+    var HOOK_RETRY_MS = 200;           // reintento del enganche en el Launchpad
+    var HOOK_MAX_ATTEMPTS = 150;       // 30 s como maximo
 
     // Orden de las columnas del reporte (UI.LineItem): sirve para volver a
     // insertar una columna dinamica en su lugar cuando pasa a tener parametro.
@@ -198,7 +203,7 @@ sap.ui.define([
         try {
             fnStep();
         } catch (oError) {
-            console.error("[LibroVentas] Fallo el paso '" + sLabel + "':", oError);
+            Log.error("[LibroVentas] Fallo el paso '" + sLabel + "':", String(oError));
         }
     }
 
@@ -284,6 +289,85 @@ sap.ui.define([
     };
 
     /* ============================================================ */
+    /* Servicio del PDF (OData V4 YMQA13FISB006)                    */
+    /* ============================================================ */
+
+    var PDF_SERVICE = "/sap/opu/odata4/sap/ymqa13fisb006/srvd/sap/ymqa13fisd006/0001/";
+    var PDF_ENTITY_SET = "PdfStream";
+    var PDF_ACTION = "com.sap.gateway.srvd.ymqa13fisd006.v0001.generarPdf";
+    var PDF_MEDIA_PROPERTY = "PdfData";
+    var PDF_DEFAULT_NAME = "libro de ventas.pdf";
+
+    /** Error con el mensaje del servicio (formato de error OData V4). */
+    function responseError(oResponse, sContext) {
+        return oResponse.json().catch(function () { return {}; }).then(function (oBody) {
+            var sMessage = oBody && oBody.error && oBody.error.message;
+            throw new Error(sMessage || (sContext + " HTTP " + oResponse.status));
+        });
+    }
+
+    function fetchCsrfToken() {
+        return fetch(PDF_SERVICE, {
+            method: "HEAD",
+            credentials: "same-origin",
+            headers: { "X-CSRF-Token": "Fetch" }
+        }).then(function (oResponse) {
+            var sToken = oResponse.headers.get("X-CSRF-Token");
+            if (!sToken) {
+                throw new Error("No se obtuvo el token CSRF (HTTP " + oResponse.status + ")");
+            }
+            return sToken;
+        });
+    }
+
+    /** POST de la accion enlazada generarPdf: devuelve el registro PdfStream creado. */
+    function callGenerarPdf(sToken, mParams) {
+        return fetch(PDF_SERVICE + PDF_ENTITY_SET + "/" + PDF_ACTION, {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+                "X-CSRF-Token": sToken,
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify(mParams)
+        }).then(function (oResponse) {
+            if (!oResponse.ok) {
+                return responseError(oResponse, "generarPdf");
+            }
+            return oResponse.json();
+        });
+    }
+
+    /** Descarga el binario PdfStream(Guid)/PdfData con el nombre del registro. */
+    function downloadPdfStream(oRecord) {
+        if (!oRecord || !oRecord.Guid) {
+            throw new Error("generarPdf no devolvio la clave (Guid)");
+        }
+        return fetch(PDF_SERVICE + PDF_ENTITY_SET + "(" + oRecord.Guid + ")/" + PDF_MEDIA_PROPERTY, {
+            method: "GET",
+            credentials: "same-origin"
+        }).then(function (oResponse) {
+            if (!oResponse.ok) {
+                return responseError(oResponse, PDF_MEDIA_PROPERTY);
+            }
+            return oResponse.blob();
+        }).then(function (oBlob) {
+            if (!oBlob.size) {
+                throw new Error("El PDF llego vacio");
+            }
+            var sUrl = URL.createObjectURL(oBlob);
+            var oLink = document.createElement("a");
+            oLink.href = sUrl;
+            oLink.download = oRecord.FileName || PDF_DEFAULT_NAME;
+            document.body.appendChild(oLink);
+            oLink.click();
+            document.body.removeChild(oLink);
+            setTimeout(function () { URL.revokeObjectURL(sUrl); }, 1000);
+        });
+    }
+
+    /* ============================================================ */
     /* Delegate de la tabla: se intercepta la carga de datos        */
     /* ============================================================ */
 
@@ -292,8 +376,21 @@ sap.ui.define([
      * sola vez y solo cambia el comportamiento de las tablas que tengan el
      * manejador __libroVentasBind (la de este reporte).
      */
+    /**
+     * El delegate se carga de forma asincrona: en el servidor (red mas lenta)
+     * todavia no existe al enganchar la tabla y getControlDelegate() lanza
+     * una excepcion. Por eso se espera con awaitControlDelegate().
+     */
     function interceptDelegate(oTable) {
-        var oDelegate = oTable.getControlDelegate();
+        var pDelegate = oTable.awaitControlDelegate
+            ? oTable.awaitControlDelegate()
+            : Promise.resolve(oTable.getControlDelegate());
+        return pDelegate.then(wrapDelegate).catch(function (oError) {
+            Log.error("[LibroVentas] No se pudo interceptar el delegate de la tabla", String(oError));
+        });
+    }
+
+    function wrapDelegate(oDelegate) {
         if (!oDelegate || oDelegate.__libroVentasWrapped) {
             return;
         }
@@ -328,13 +425,17 @@ sap.ui.define([
                 this._bApplyingColumns = false;
                 this._iColumnsTimer = null;
                 this._oDrillRow = null;
+                this._iHookTimer = null;
+                this._retryHook(0);
             },
 
             onAfterRendering: function () {
                 this._hookControls();
+                this._retryHook(0);
             },
 
             onExit: function () {
+                clearTimeout(this._iHookTimer);
                 if (this._oTable) {
                     delete this._oTable.__libroVentasBind;
                 }
@@ -358,6 +459,24 @@ sap.ui.define([
                 return oControl.isA && oControl.isA(sType);
             });
             return aFound.length ? aFound[0] : null;
+        },
+
+        /**
+         * En el Launchpad la tabla y la barra de filtros pueden crearse despues
+         * del primer onAfterRendering: se reintenta hasta encontrarlas.
+         */
+        _retryHook: function (iAttempt) {
+            if (this._bHooked || iAttempt >= HOOK_MAX_ATTEMPTS) {
+                if (!this._bHooked) {
+                    Log.error("[LibroVentas] No se encontraron la tabla o la barra de filtros");
+                }
+                return;
+            }
+            clearTimeout(this._iHookTimer);
+            this._iHookTimer = setTimeout(function () {
+                this._hookControls();
+                this._retryHook(iAttempt + 1);
+            }.bind(this), HOOK_RETRY_MS);
         },
 
         _hookControls: function () {
@@ -395,14 +514,14 @@ sap.ui.define([
                 // Antes de la primera busqueda no hay mapeo: C11..C19 ocultas
                 safeRun(that._applyColumns.bind(that), "applyColumns");
             }).catch(function (oError) {
-                console.error("[LibroVentas] No se pudo preparar la tabla", oError);
+                Log.error("[LibroVentas] No se pudo preparar la tabla", String(oError));
             });
 
             if (oFilterBar.awaitPropertyHelper) {
                 oFilterBar.awaitPropertyHelper().then(function (oPropertyHelper) {
                     that._patchPropertyHelper(oPropertyHelper, true);
                 }).catch(function (oError) {
-                    console.error("[LibroVentas] No se pudo preparar la barra de filtros", oError);
+                    Log.error("[LibroVentas] No se pudo preparar la barra de filtros", String(oError));
                 });
             }
         },
@@ -448,7 +567,7 @@ sap.ui.define([
                 oPage.setContent(this._oReportBox);
             } else {
                 // Respaldo: la tabla queda donde esta y los extras no se ven
-                console.warn("[LibroVentas] No se encontro el contenido de la pagina para el paginador");
+                Log.warning("[LibroVentas] No se encontro el contenido de la pagina para el paginador");
                 this._oTable.addStyleClass(REPORT_STYLE_CLASS);
             }
             this._oReportBox.addItem(this._oSummaryTable);
@@ -518,6 +637,52 @@ sap.ui.define([
                 });
                 that._oSummaryButtons[sMode] = oButton;
                 oTable.addAction(new ActionToolbarAction({ action: oButton }));
+            });
+
+            // "Descargar PDF" a la derecha de los botones de totales (como Compras)
+            oTable.addAction(new ActionToolbarAction({
+                action: new Button({
+                    text: oBundle.getText("pdfBackendButtonText"),
+                    type: "Transparent",
+                    press: this._onExportPdfBackend.bind(this)
+                })
+            }));
+        },
+
+        /* ============================================================ */
+        /* PDF generado en backend: accion RAP generarPdf del servicio  */
+        /* OData V4 YMQA13FISB006 (entidad PdfStream). La accion crea   */
+        /* el registro y el binario se lee de PdfStream(Guid)/PdfData.  */
+        /* ============================================================ */
+
+        /** Periodo del filtro con 3 digitos ("10" -> "010"). */
+        _getPeriodForBackend: function () {
+            var sPeriod = getFirstConditionValue(this._getConditions(), "FiscalPeriod");
+            return sPeriod ? ("000" + sPeriod).slice(-3) : "";
+        },
+
+        _onExportPdfBackend: function () {
+            var oBundle = this._getBundle();
+            var mConditions = this._getConditions();
+            var mParams = {
+                CompanyCode: this._getCompany(),
+                FiscalYear: getFirstConditionValue(mConditions, "P_FiscalYear"),
+                FiscalPeriod: this._getPeriodForBackend()
+            };
+            if (!mParams.CompanyCode || !mParams.FiscalYear || !mParams.FiscalPeriod) {
+                MessageToast.show(oBundle.getText("pdfBackendMissingParams"));
+                return;
+            }
+            BusyIndicator.show(0);
+            fetchCsrfToken().then(function (sToken) {
+                return callGenerarPdf(sToken, mParams);
+            }).then(function (oRecord) {
+                return downloadPdfStream(oRecord);
+            }).catch(function (oError) {
+                Log.error("[LibroVentas] Error PDF backend", String(oError));
+                MessageBox.error(oBundle.getText("pdfBackendError") + "\n\n" + (oError && oError.message || ""));
+            }).finally(function () {
+                BusyIndicator.hide();
             });
         },
 
@@ -905,7 +1070,7 @@ sap.ui.define([
                 if (iToken !== that._iToken) {
                     return;
                 }
-                console.error("[LibroVentas] Error al consultar el reporte", oError);
+                Log.error("[LibroVentas] Error al consultar el reporte", String(oError));
                 MessageToast.show(oBundle.getText("loadError"));
                 that._aRawRows = [];
                 that._aRows = [];
@@ -1335,7 +1500,7 @@ sap.ui.define([
             oUshell.Container.getServiceAsync("CrossApplicationNavigation").then(function (oNavigation) {
                 oNavigation.toExternal({ target: { shellHash: sShellHash } });
             }).catch(function (oError) {
-                console.warn("[LibroVentas] Navegacion fallida", sShellHash, oError);
+                Log.warning("[LibroVentas] Navegacion fallida", sShellHash, String(oError));
                 MessageToast.show(oBundle.getText("drillNavError"));
             });
         },
