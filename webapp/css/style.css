@@ -60,14 +60,47 @@
     font-weight: bold;
 }
 
-/* Fila de totales de la pagina (pie de la tabla de detalle) */
-.taxReportTable .sapMListTblFooter > td,
-.taxReportTable .sapMListTblFooter > .sapMListTblCell {
-    background-color: #eaf1fb;
-    border-top: 2px solid #0a6ed1;
+/* Pie de la tabla: DOS lineas de la misma altura que cubren la fila completa.
+   El fondo va en la fila (tr): mitad superior gris (TOTAL PAGINA) y mitad
+   inferior azul claro (TOTAL GENERAL DEL REPORTE). Las celdas son
+   transparentes y sin relleno vertical, para que no queden huecos. */
+.taxReportTable .sapMListTblFooter {
+    background: linear-gradient(to bottom, #e5e5e5 50%, #eaf1fb 50%);
 }
 
-.taxReportPageTotal {
+.taxReportTable .sapMListTblFooter > td,
+.taxReportTable .sapMListTblFooter > .sapMListTblCell {
+    background-color: transparent;
+    border-top: 2px solid #0a6ed1;
+    padding-top: 0;
+    padding-bottom: 0;
+    overflow: visible;
+}
+
+.taxReportPageTotal,
+.taxReportGrandTotal {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 1.5rem;
+    line-height: 1.5rem;
     font-weight: bold;
+}
+
+/* TOTAL PAGINA: gris claro con texto gris oscuro */
+.taxReportPageTotal {
+    color: #32363a;
+}
+
+/* TOTAL GENERAL DEL REPORTE (todas las paginas): azul */
+.taxReportGrandTotal {
     color: #0854a0;
+}
+
+/* Las etiquetas son mas largas que la celda: pueden ocupar las celdas vacias de la derecha */
+.taxReportFooterLabel {
+    overflow: visible !important;
+    text-overflow: clip !important;
+    position: relative;
+    z-index: 2;
 }

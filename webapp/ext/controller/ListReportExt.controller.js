@@ -1179,50 +1179,92 @@ sap.ui.define([
             return this._aRows.slice(iStart, iStart + this._iPageSize);
         },
 
+        /** Suma de una columna numerica (en milesimas enteras: sin errores de coma flotante). */
+        _sumColumn: function (aRows, sKey) {
+            var iSum = 0;
+            aRows.forEach(function (oRow) {
+                var fValue = parseFloat(oRow[sKey]);
+                if (!isNaN(fValue)) {
+                    iSum += Math.round(fValue * 1000);
+                }
+            });
+            return getAmountFormatter().format(iSum / 1000);
+        },
+
         /**
-         * Fila de totales al pie de la tabla: suma de la PAGINA para cada
-         * columna numerica. "TOTAL PAGINA" va en la primera columna no numerica.
+         * Pie de la tabla con DOS lineas por columna:
+         *  1. TOTAL PAGINA: suma de la pagina que se esta viendo.
+         *  2. TOTAL GENERAL DEL REPORTE: suma de TODAS las filas del filtro
+         *     (this._aRows trae todas las paginas; el paginador solo las corta).
+         * Los importes van en sus columnas numericas y las etiquetas en la
+         * primera columna no numerica.
          */
         _updatePageTotals: function () {
             var oInner = this._getInner();
             if (!oInner) {
                 return;
             }
-            var aRows = this._getPageRows();
+            var aPageRows = this._getPageRows();
+            var aAllRows = this._aRows;
             var aKeys = this._oTable.getColumns().map(getColumnKey);
             var oBundle = this._getBundle();
+            var that = this;
             var bLabelPlaced = false;
             oInner.getColumns().forEach(function (oInnerColumn, iIndex) {
                 var sKey = aKeys[iIndex];
-                var sText = "";
-                if (aRows.length && sKey) {
+                var sPage = "";
+                var sGrand = "";
+                if (aPageRows.length && sKey) {
                     if (isAmountKey(sKey)) {
-                        var iSum = 0;
-                        aRows.forEach(function (oRow) {
-                            var fValue = parseFloat(oRow[sKey]);
-                            if (!isNaN(fValue)) {
-                                iSum += Math.round(fValue * 1000);
-                            }
-                        });
-                        sText = getAmountFormatter().format(iSum / 1000);
+                        sPage = that._sumColumn(aPageRows, sKey);
+                        sGrand = that._sumColumn(aAllRows, sKey);
                     } else if (!bLabelPlaced) {
                         bLabelPlaced = true;
-                        sText = oBundle.getText("pageTotalLabel");
+                        sPage = oBundle.getText("pageTotalLabel");
+                        sGrand = oBundle.getText("grandTotalLabel");
                     }
                 }
-                var oFooter = oInnerColumn.getFooter();
-                if (!sText) {
-                    if (oFooter) {
-                        oInnerColumn.destroyFooter();
-                    }
-                } else if (oFooter && oFooter.setText) {
-                    if (oFooter.getText() !== sText) {
-                        oFooter.setText(sText);
-                    }
-                } else {
-                    oInnerColumn.setFooter(new Text({ text: sText, wrapping: false }).addStyleClass("taxReportPageTotal"));
-                }
+                that._setFooter(oInnerColumn, sPage, sGrand, aPageRows.length > 0, !!sKey && !isAmountKey(sKey));
             });
+        },
+
+        /**
+         * Pone (o actualiza) el pie de una columna: una caja con la linea de la
+         * pagina (arriba) y la linea del total general (abajo). Con filas, TODAS
+         * las columnas llevan las dos lineas (aunque sin texto) para que el fondo
+         * de cada linea cubra la fila completa; sin filas se quita el pie.
+         */
+        _setFooter: function (oInnerColumn, sPage, sGrand, bHasRows, bLabel) {
+            var oFooter = oInnerColumn.getFooter();
+            if (!bHasRows) {
+                if (oFooter) {
+                    oInnerColumn.destroyFooter();
+                }
+                return;
+            }
+            if (!oFooter || !oFooter.__lvTotals) {
+                var oPageText = new Text({ wrapping: false }).addStyleClass("taxReportPageTotal");
+                var oGrandText = new Text({ wrapping: false }).addStyleClass("taxReportGrandTotal");
+                oFooter = new VBox({ renderType: "Bare", items: [oPageText, oGrandText] });
+                oFooter.__lvTotals = { page: oPageText, grand: oGrandText };
+                oInnerColumn.setFooter(oFooter);
+            }
+            var oTotals = oFooter.__lvTotals;
+            // Los textos ya no los alinea la columna (estan dentro de una caja): se alinean como ella
+            var sAlign = oInnerColumn.getHAlign();
+            [oTotals.page, oTotals.grand].forEach(function (oText) {
+                if (oText.getTextAlign() !== sAlign) {
+                    oText.setTextAlign(sAlign);
+                }
+                // Las etiquetas son mas largas que la columna: se dejan desbordar hacia la derecha
+                oText.toggleStyleClass("taxReportFooterLabel", bLabel);
+            });
+            if (oTotals.page.getText() !== sPage) {
+                oTotals.page.setText(sPage);
+            }
+            if (oTotals.grand.getText() !== sGrand) {
+                oTotals.grand.setText(sGrand);
+            }
         },
 
         /* ============================================================ */
